@@ -1,5 +1,14 @@
 # パッチノート
 
+## v2.2.1（未公開）
+
+### ビルド・パッケージング
+
+- **ライセンス文と著作権の表示を EXE の外へ移動**: 入っている部品のライセンスは `LICENSES.txt` にまとめ、EXE の中には入れない（機能と画面の変更はなし）
+  - Tcl/Tk のロゴ・`license.terms`・使わない部品（`tcltest`、`http`、`platform`）を除外
+  - Tcl/Tk と Python 標準ライブラリの表示は、組み立てるときに写しから除去（`tools/strip_notices.py`）
+- **確認用の道具を追加**: `tools/check_exe.py`（EXE の中身の検索）、`tools/try_exe.py`（見えないデスクトップでの操作の試験）
+
 ## v2.2.0 (2026-02-20)
 
 ### 新機能

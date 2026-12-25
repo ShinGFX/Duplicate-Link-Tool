@@ -219,10 +219,34 @@ pip install pyinstaller
 2. プロジェクトのルートで以下を実行します。
 
 ```powershell
-pyinstaller DuplicateLinkTool.spec
+python -m PyInstaller DuplicateLinkTool.spec
 ```
 
 3. `dist/DuplicateLinkTool.exe` が生成されます。必要に応じて `version_info.txt` や `assets/duplicate_link_tool.ico` を調整してください。
+
+4. 中身と動きを確かめます（2つ目は Pillow を使います）。
+
+```powershell
+python -I -X utf8 tools/check_exe.py
+```
+
+```powershell
+python -I -X utf8 tools/try_exe.py dist/DuplicateLinkTool.exe build/try
+```
+
+### ライセンス文の置き場所
+
+EXE の中と画面には、ライセンス文と著作権の表示を入れていません。本ツールのライセンスは `LICENSE.txt`、EXE に入っている部品（Python、Tcl/Tk、OpenSSL など）のライセンスは `LICENSES.txt` にあります。EXE を配るときは、この2つを一緒に置いてください。部品の版を変えたときは、`LICENSES.txt` も合わせて直します。
+
+次の文字は EXE の中に残しています。
+
+| 残した所 | 理由 |
+|---|---|
+| `python310.dll`・`tcl86t.dll`・`tk86t.dll`・`unicodedata.pyd` などの DLL・PYD | 配布元が組み立てたもので、書き換えると署名や動きが壊れるため。`tk86t.dll` と `unicodedata.pyd` の `copyright` は記号 © の名前 |
+| EXE の起動用の部品の `inflate 1.3.1 Copyright 1995-2024 Mark Adler` | PyInstaller の配布元が組み立てた部品に入っている zlib の文字のため |
+| `_tk_data/mkpsenc.tcl` の `copyright` | 文字の名前の表で、動きに要るため |
+| `optparse`・`platform` の `__copyright__` | 変数の名前だけで、値は空 |
+| EXE のプロパティの `© 2026 ShinGFX` | 作者の名前だけのため |
 
 ## その他
 
