@@ -248,6 +248,8 @@ EXE の中と画面には、ライセンス文と著作権の表示を入れて�
 | `optparse`・`platform` の `__copyright__` | 変数の名前だけで、値は空 |
 | EXE のプロパティの `© 2026 ShinGFX` | 作者の名前だけのため |
 
+取り除いたときの洗い出しと確かめの記録は [docs/license-removal.md](docs/license-removal.md) にあります。
+
 ## その他
 
 - `zip_util.py`: リンクの実体化および ZIP 化に関連するユーティリティ群をまとめています。
